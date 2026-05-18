@@ -36,6 +36,7 @@ public class LoginPage {
                 .sendKeys(motDePasse);
     }
 
+
     // Méthode pour cliquer sur le bouton login
     public void cliquerButon() {
         driver.findElement(By.cssSelector("[data-qa='login-button']"))

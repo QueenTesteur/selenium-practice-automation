@@ -5,6 +5,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import pages.LoginPage;
+import pages.ProductsPage;
+import pages.SignUpPage;
 
 import java.time.Duration;
 
@@ -12,6 +14,8 @@ import java.time.Duration;
 public class BaseTest {
     protected WebDriver driver;
     protected LoginPage loginPage;
+    protected ProductsPage productsPage;
+    protected SignUpPage signUpPage;
 
     @BeforeMethod
     public void setUp() {
@@ -24,6 +28,8 @@ public class BaseTest {
         //Attente implicite
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         loginPage = new LoginPage(driver);
+        productsPage = new ProductsPage(driver);
+        signUpPage = new SignUpPage(driver);
     }
 
     @AfterMethod
