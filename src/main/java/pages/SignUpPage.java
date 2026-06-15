@@ -2,107 +2,113 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
+import utils.ConfigReader;
 
 public class SignUpPage {
 
-    private WebDriver driver;
+    private final WebDriver driver;
 
-    public SignUpPage (WebDriver driver){
+    public SignUpPage(WebDriver driver) {
         this.driver = driver;
     }
 
-    public void navigateSignUpPage(){
-        driver.get("https://automationexercise.com/login");
+    public void navigateSignUpPage() {
+        driver.get(ConfigReader.get("base.url"));
     }
 
-    // methode pour cliquer sur le bouton signup du menu principal
-    public void clickSignUpButon (){
+    public void clickSignUpButon() {
         driver.findElement(By.cssSelector("a[href='/login']")).click();
     }
-    //methode pour saisir le nom
-    public void enterName (String name){
+
+    public void enterName(String name) {
         driver.findElement(By.cssSelector("[data-qa='signup-name']")).sendKeys(name);
     }
-    //methode pour saisir email
-    public void enterEmail (String email) {
+
+    public void enterEmail(String email) {
         driver.findElement(By.cssSelector("[data-qa='signup-email']")).sendKeys(email);
     }
-    //methode pour cliquer sur le bouton signup
-    public void clickSignUp(){
+
+    public void clickSignUp() {
         driver.findElement(By.cssSelector("[data-qa='signup-button']")).click();
     }
-    //methode pour cocher le genre
-    public void cocherMr(){
+
+    public void cocherMr() {
         driver.findElement(By.id("id_gender1")).click();
     }
-    //methode pour cocher Mrs
-    public void cocherMrs(){
+
+    public void cocherMrs() {
         driver.findElement(By.id("id_gender2")).click();
     }
-    //methode pour saisir le mot de passe
-    public void enterPassword(String motDePasse){
+
+    public void enterPassword(String motDePasse) {
         driver.findElement(By.id("password")).sendKeys(motDePasse);
     }
-    //methode pour selectionner la date
-    public void selectionneBirthdayDate(String jour, String mois, String year){
-        Select selectJour = new Select(driver.findElement(By.id("days")));
-        Select selectMois = new Select(driver.findElement(By.id("months")));
-        Select selectYear = new Select(driver.findElement(By.id("years")));
 
-        selectJour.selectByVisibleText(jour);
-        selectMois.selectByVisibleText(mois);
-        selectYear.selectByVisibleText(year);
+    public void selectionneBirthdayDate(String jour, String mois, String year) {
+        new Select(driver.findElement(By.id("days"))).selectByVisibleText(jour);
+        new Select(driver.findElement(By.id("months"))).selectByVisibleText(mois);
+        new Select(driver.findElement(By.id("years"))).selectByVisibleText(year);
     }
-    //methode pour saisir le prenom
-    public void enterFirstName(String prenom){
+
+    public void enterFirstName(String prenom) {
         driver.findElement(By.id("first_name")).sendKeys(prenom);
     }
-    public void enterLastName(String nom){
+
+    public void enterLastName(String nom) {
         driver.findElement(By.id("last_name")).sendKeys(nom);
     }
-    public void enterCompany(String company){
+
+    public void enterCompany(String company) {
         driver.findElement(By.id("company")).sendKeys(company);
     }
-    public void enterAdress(String adress){
+
+    public void enterAdress(String adress) {
         driver.findElement(By.id("address1")).sendKeys(adress);
     }
-    public void enterCountry(String country){
-        Select selectCountry = new Select(driver.findElement(By.id("country")));
-        selectCountry.selectByVisibleText(country);
+
+    public void enterCountry(String country) {
+        new Select(driver.findElement(By.id("country"))).selectByVisibleText(country);
     }
-    public void enterState(String state){
+
+    public void enterState(String state) {
         driver.findElement(By.id("state")).sendKeys(state);
     }
-    public void enterCity(String city){
+
+    public void enterCity(String city) {
         driver.findElement(By.id("city")).sendKeys(city);
     }
-    public void enterZipCode(String zipcode){
+
+    public void enterZipCode(String zipcode) {
         driver.findElement(By.id("zipcode")).sendKeys(zipcode);
     }
-    public void enterMobileNumber(String phone){
+
+    public void enterMobileNumber(String phone) {
         driver.findElement(By.id("mobile_number")).sendKeys(phone);
     }
-    public void clickCreateAccount(){
+
+    public void clickCreateAccount() {
         driver.findElement(By.cssSelector("[data-qa='create-account']")).click();
     }
-    public void saisirInfoInitial(String name, String email){
+
+    public void saisirInfoInitial(String name, String email) {
         enterName(name);
         enterEmail(email);
         clickSignUp();
     }
-    public void remplirInfoCompte(String genre, String motDePasse, String jour, String mois, String year){
+
+    public void remplirInfoCompte(String genre, String motDePasse, String jour, String mois, String year) {
         if (genre.equals("Mr")) {
             cocherMr();
-        } else{
+        } else {
             cocherMrs();
         }
         enterPassword(motDePasse);
-        selectionneBirthdayDate(jour,mois,year);
+        selectionneBirthdayDate(jour, mois, year);
     }
+
     public void remplirAdress(String prenom, String nom, String company, String adress,
-                              String country, String state, String city, String zipcode, String phone){
+                              String country, String state, String city, String zipcode, String phone) {
         enterFirstName(prenom);
         enterLastName(nom);
         enterCompany(company);
@@ -115,4 +121,11 @@ public class SignUpPage {
         clickCreateAccount();
     }
 
+    public String getAccountCreatedMessage() {
+        return driver.findElement(By.cssSelector("[data-qa='account-created']")).getText();
+    }
+
+    public String getSignUpErrorMessage() {
+        return driver.findElement(By.cssSelector("form[action='/signup'] p")).getText();
+    }
 }
